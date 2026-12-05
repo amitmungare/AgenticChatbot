@@ -12,8 +12,11 @@ def load_langgraph_agenticai_app():
     if not user_input:
         st.error("Please select a valid LLM and Use Case to proceed.")
         return
-    
-    user_message = st.chat_input("Enter your message here...")
+
+    if st.session_state.IsFetchButtonClicked:
+        user_message = st.session_state.timeframe
+    else:
+        user_message = st.chat_input("Enter your message here...")
 
     if user_message:
         try:
