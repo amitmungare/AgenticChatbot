@@ -1,9 +1,9 @@
 from typing_extensions import TypedDict
-from langgraph.graph.message import add_message
+from langgraph.graph.message import add_messages
 from typing import Annotated
 
 
 class State(TypedDict):
-    messages: Annotated[list, add_message]
+    messages: Annotated[list, add_messages]
 
 
